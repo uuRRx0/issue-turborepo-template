@@ -1,0 +1,6 @@
+packages:
+  - "examples/*"
+  - "packages/*"
+  - "lib"
+  - "scripts"
+  - "pnpm-sync-dependencies-meta-injected/*"

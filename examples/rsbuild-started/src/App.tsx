@@ -1,0 +1,14 @@
+import { Button } from '@repo/rslib-ui';
+import './App.css';
+
+const App = () => {
+  return (
+    <div className="content">
+      <h1>Rsbuild with React</h1>
+      <p>Start building amazing things with Rsbuild.</p>
+      <Button label="button" />
+    </div>
+  );
+};
+
+export default App;

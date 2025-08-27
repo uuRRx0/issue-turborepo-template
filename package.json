@@ -1,0 +1,44 @@
+{
+  "name": "issue-turborepo-template",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "main": "index.js",
+  "workspaces": [
+    "examples/*",
+    "packages/*",
+    "lib",
+    "scripts"
+  ],
+  "scripts": {
+    "build": "turbo build",
+    "clean": "turbo clean",
+    "dev": "turbo dev",
+    "syncInjectedModule": "turbo syncInjectedModule --ui stream",
+    "dev:rslib-ui": "concurrently \"turbo devInjectModule\" \"turbo syncInjectedModule\" ",
+    "dev:rsbuild-started": "turbo dev --filter=rsbuild-started",
+    "reinstall": "pnpm -r --include-workspace-root exec rm -rf node_modules && rm package-lock.json pnpm-lock.yaml || pnpm i",
+    "sort-package-json": "pnpx sort-package-json \"./package.json\" \"packages/*/package.json\" \"packages/compat/*/package.json\"",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^24.3.0",
+    "concurrently": "^9.2.0",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.6"
+  },
+  "packageManager": "pnpm@9.15.5",
+  "engines": {
+    "node": ">=18"
+  },
+  "volta": {
+    "node": "22.18.0",
+    "pnpm": "9.15.5"
+  }
+}

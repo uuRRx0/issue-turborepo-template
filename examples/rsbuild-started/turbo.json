@@ -1,0 +1,21 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "outputs": ["dist/**"]
+    },
+    "dev": {
+      "cache": false,
+      "dependsOn": ["syncInjectedModule"],
+      "persistent": true
+    },
+    "watchInjectModule": {},
+    "devInjectModule": {
+      "dependsOn": ["^build", "watchInjectModule"]
+    },
+    "syncInjectedModule": {
+      "dependsOn": ["^build"],
+      "cache": false
+    }
+  }
+}

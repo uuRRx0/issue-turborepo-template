@@ -1,0 +1,42 @@
+{
+  "name": "rsbuild-started",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "syncInjectedModule": "pnpm sync-dependencies-meta-injected",
+    "turboWatchInjectModule": "turbo watch syncInjectedModule",
+    "watchInjectModule": "pnpm sync-dependencies-meta-injected --watch",
+    "build": "rsbuild build",
+    "check": "biome check --write",
+    "dev": "rsbuild dev",
+    "dev1": "concurrently \"pnpm turboWatchInjectModule\" \"rsbuild dev\"",
+    "format": "prettier --write .",
+    "preview": "rsbuild preview"
+  },
+  "dependencies": {
+    "@repo/rslib-ui": "workspace:1.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "dependenciesMeta": {
+    "@repo/rslib-ui": {
+      "injected": true
+    },
+    "@repo/shared": {
+      "injected": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.0.6",
+    "@rsbuild/core": "^1.4.13",
+    "@rsbuild/plugin-react": "^1.3.4",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "chokidar": "^4.0.3",
+    "fs-extra": "^11.3.1",
+    "pnpm-sync-dependencies-meta-injected": "workspace:*",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2"
+  }
+}
